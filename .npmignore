@@ -1,0 +1,10 @@
+src/
+tests/
+coverage/
+*.test.ts
+jest.config.ts
+tsconfig.json
+.eslintrc.json
+.prettierrc
+.gitignore
+*.map
