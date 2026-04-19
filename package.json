@@ -1,5 +1,5 @@
 {
-  "name": "envy",
+  "name": "smart-envy-manager",
   "version": "1.0.0",
   "description": "Smart .env manager and validator for Node.js. Schema validation, codebase auditing, typed generation, and team sync.",
   "main": "dist/index.js",
