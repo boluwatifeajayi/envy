@@ -254,12 +254,21 @@ export class EnvValidator {
     void warnings;
   }
 
+  // Deployed apps usually get their variables from the host and have no .env file,
+  // so the file is optional and process.env wins, as with dotenv.
+  private _readRuntimeEnv(parser: EnvParser, envPath: string): ParsedEnv {
+    const env: ParsedEnv = fileExists(envPath) ? parser.parseEnvFile(envPath) : {};
+    for (const [key, value] of Object.entries(process.env)) {
+      if (value !== undefined) env[key] = value;
+    }
+    return env;
+  }
+
   validateEnv(options?: {
     envPath?: string;
     schemaPath?: string;
     throwOnError?: boolean;
   }): ValidationResult {
-    const envPath = options?.envPath ?? resolveFromRoot(".env");
     const schemaPath = options?.schemaPath ?? resolveFromRoot(".env.schema");
 
     if (!fileExists(schemaPath)) {
@@ -267,7 +276,9 @@ export class EnvValidator {
     }
 
     const parser = new EnvParser();
-    const env = parser.parseEnvFile(envPath);
+    const env = options?.envPath
+      ? parser.parseEnvFile(options.envPath)
+      : this._readRuntimeEnv(parser, resolveFromRoot(".env"));
     const schema = parser.parseSchemaFile(schemaPath);
     const result = this.validate(env, schema);
 

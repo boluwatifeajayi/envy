@@ -2,12 +2,12 @@
 
 **The .env manager your team actually needs**
 
-[![npm version](https://img.shields.io/npm/v/envy.svg)](https://www.npmjs.com/package/envy)
-[![npm downloads](https://img.shields.io/npm/dm/envy.svg)](https://www.npmjs.com/package/envy)
+[![npm version](https://img.shields.io/npm/v/smart-envy-manager.svg)](https://www.npmjs.com/package/smart-envy-manager)
+[![npm downloads](https://img.shields.io/npm/dm/smart-envy-manager.svg)](https://www.npmjs.com/package/smart-envy-manager)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D16-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-2-blue)](https://www.npmjs.com/package/envy)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-2-blue)](https://www.npmjs.com/package/smart-envy-manager)
 
 ---
 
@@ -19,9 +19,10 @@ Every Node.js project has the same .env problems. Someone adds a variable and fo
 
 ```bash
 # Install globally for CLI use
-npm install -g envy
+npm install -g smart-envy-manager
 
-# Or use with npx
+# Or add it to your project and use npx (the command is called `envy`)
+npm install smart-envy-manager
 npx envy init
 ```
 
@@ -303,7 +304,7 @@ Generated `src/env.ts`:
  * Run: envy generate
  */
 
-import { validateEnv } from "envy";
+import { validateEnv } from "smart-envy-manager";
 
 // Validate on import — app won't start with missing required variables
 validateEnv({ throwOnError: true });
@@ -338,14 +339,16 @@ const isDev = env.NODE_ENV === "development";         // union type
 Use envy programmatically in your Node.js/TypeScript apps:
 
 ```typescript
-import { validateEnv } from "envy";
+import { validateEnv } from "smart-envy-manager";
 
 // Add to top of your main entry file — throws if any required var is missing
 validateEnv({ throwOnError: true });
 ```
 
+Values already set in `process.env` win over the `.env` file, and the file may be absent, so this also works on hosts that inject variables directly.
+
 ```typescript
-import { EnvValidator, EnvParser } from "envy";
+import { EnvValidator, EnvParser } from "smart-envy-manager";
 
 const parser = new EnvParser();
 const validator = new EnvValidator();
@@ -364,7 +367,7 @@ if (!result.valid) {
 ```
 
 ```typescript
-import { EnvScanner } from "envy";
+import { EnvScanner } from "smart-envy-manager";
 
 const scanner = new EnvScanner();
 const result = scanner.scan("./src", ["DATABASE_URL", "PORT"]);
