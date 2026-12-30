@@ -60,7 +60,7 @@ export class EnvValidator {
       warnings,
       summary: {
         total,
-        valid: total - errCount - missing,
+        valid: total - new Set(errors.map((e) => e.key)).size,
         errors: errCount,
         warnings: warnings.length,
         missing,
