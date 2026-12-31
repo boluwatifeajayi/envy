@@ -140,6 +140,14 @@ describe("EnvValidator", () => {
     expect(err).toBeUndefined();
   });
 
+  test("test_summary_counts_each_failing_field_once", () => {
+    const env = { ...validEnv };
+    delete env.DATABASE_URL;
+    const result = validator.validate(env, baseSchema);
+    expect(result.summary.missing).toBe(1);
+    expect(result.summary.valid).toBe(result.summary.total - 1);
+  });
+
   test("test_summary_counts_correct", () => {
     const env = { ...validEnv };
     delete env.DATABASE_URL;

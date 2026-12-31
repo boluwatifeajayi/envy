@@ -47,6 +47,24 @@ describe("EnvParser.parseEnvFile", () => {
     expect(result.KEY).toBe("value=with=equals");
     fs.unlinkSync(tmpFile);
   });
+
+  test("test_parse_inline_comments_and_export", () => {
+    const fs = require("fs");
+    const tmpFile = path.join(fixturesDir, "tmp_inline.env");
+    fs.writeFileSync(
+      tmpFile,
+      'PORT=3000 # dev server\nCOLOR=#FF5733\nQUOTED="a # b" # note\nEMPTY= # todo\nexport TOKEN=abc\n'
+    );
+    const result = parser.parseEnvFile(tmpFile);
+    fs.unlinkSync(tmpFile);
+    expect(result).toEqual({
+      PORT: "3000",
+      COLOR: "#FF5733",
+      QUOTED: "a # b",
+      EMPTY: "",
+      TOKEN: "abc",
+    });
+  });
 });
 
 describe("EnvParser.parseSchemaFile", () => {

@@ -27,7 +27,10 @@ export function parseEnvLine(line: string): { key: string; value: string } | nul
   const eqIndex = trimmed.indexOf("=");
   if (eqIndex === -1) return null;
 
-  const key = trimmed.slice(0, eqIndex).trim();
+  const key = trimmed
+    .slice(0, eqIndex)
+    .replace(/^export\s+/, "")
+    .trim();
   if (!key) return null;
 
   let value = trimmed.slice(eqIndex + 1);
@@ -49,6 +52,10 @@ export function parseEnvLine(line: string): { key: string; value: string } | nul
     } else {
       value = value.slice(1);
     }
+  }
+  // Unquoted: drop a trailing comment. A # with no space before it is part of the value.
+  else {
+    value = value.replace(/\s+#.*$/, "").trim();
   }
 
   return { key, value };
