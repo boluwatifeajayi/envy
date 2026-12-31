@@ -80,7 +80,7 @@ describe("EnvGenerator", () => {
   test("test_output_contains_validateenv_call", () => {
     const output = tmpOutput();
     const result = generator.generate(schema, output);
-    expect(result.content).toContain('import { validateEnv } from "envy"');
+    expect(result.content).toContain('import { validateEnv } from "smart-envy-manager"');
     expect(result.content).toContain("validateEnv({ throwOnError: true })");
     fs.unlinkSync(output);
   });

@@ -11,7 +11,7 @@ export class EnvGenerator {
     lines.push(" * Run: envy generate");
     lines.push(" */");
     lines.push("");
-    lines.push('import { validateEnv } from "envy";');
+    lines.push('import { validateEnv } from "smart-envy-manager";');
     lines.push("");
     lines.push("// Validate on import — app won't start with missing required variables");
     lines.push("validateEnv({ throwOnError: true });");
